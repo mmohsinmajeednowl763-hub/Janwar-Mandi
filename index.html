@@ -1,12 +1,48 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ur">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>جانور منڈی</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Janwar Mandi</title>
+<style>
+body{font-family:Arial,sans-serif;background:#f2f2f2;margin:0}
+header{background:#1b7a43;color:#fff;padding:18px;text-align:center}
+.box{background:#fff;margin:12px;padding:15px;border-radius:12px}
+input,select,button{width:100%;padding:12px;margin:6px 0;border-radius:8px;border:1px solid #ccc;box-sizing:border-box}
+button{background:#1b7a43;color:#fff;border:none;font-size:16px}
+.card{background:#fff;margin:12px;padding:15px;border-radius:12px}
+.price{color:#1b7a43;font-size:20px;font-weight:bold}
+.wa{background:#25D366}
+</style>
 </head>
 <body>
- <br/><h1>جانور منڈی</h1>
- <p>یہاں گائے، بھینس، بکرے وغیرہ کے اشتہار آئیں گے۔</p>
+<header><h1>🐄 Janwar Mandi</h1><p>Gaye, Bhens, Bakra, Bakri khareedo aur becho</p></header>
+
+<div class="box">
+<h3>Apna Janwar Becho</h3>
+<input id="name" placeholder="Janwar ka naam, maslan: Sahiwal Gaye">
+<select id="type"><option>Gaye</option><option>Bhens</option><option>Bakra</option><option>Bakri</option><option>Uunt</option></select>
+<input id="price" type="number" placeholder="Qeemat Rs">
+<input id="city" placeholder="Sheher, maslan: Rawalpindi">
+<input id="phone" placeholder="WhatsApp number 03xxxxxxxxx">
+<button onclick="add()">Ad Lagao</button>
+</div>
+
+<div id="list"></div>
+
+<script>
+let ads=JSON.parse(localStorage.getItem('ads')||'[]');
+if(ads.length==0){ads=[{name:'Sahiwal Gaye',type:'Gaye',price:285000,city:'Rawalpindi',phone:'03000000000'},{name:'Desi Bakra',type:'Bakra',price:65000,city:'Islamabad',phone:'03000000000'}];}
+function show(){
+document.getElementById('list').innerHTML=ads.map(a=>`<div class="card"><h3>${a.name} (${a.type})</h3><div class="price">Rs ${Number(a.price).toLocaleString()}</div><p>📍 ${a.city}</p><button class="wa" onclick="window.open('https://wa.me/92${a.phone.slice(1)}')">WhatsApp Karo</button></div>`).join('');
+localStorage.setItem('ads',JSON.stringify(ads));
+}
+function add(){
+let a={name:name.value,type:type.value,price:price.value,city:city.value,phone:phone.value};
+if(!a.name||!a.price||!a.phone){alert('Naam, Qeemat aur Number lazmi hai');return;}
+ads.unshift(a);show();alert('Ad lag gaya hai');
+}
+show();
+</script>
 </body>
 </html>
