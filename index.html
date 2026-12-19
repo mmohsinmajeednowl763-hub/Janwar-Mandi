@@ -38,7 +38,7 @@ document.getElementById('list').innerHTML=ads.map(a=>`<div class="card"><h3>${a.
 localStorage.setItem('ads',JSON.stringify(ads));
 }
 function add(){
-let a={name:name.value,type:type.value,price:price.value,city:city.value,phone:phone.value};
+let a={name:document.getElementById('name').value,type:document.getElementById('type').value,price:document.getElementById('price').value,city:document.getElementById('city').value,phone:document.getElementById('phone').value};
 if(!a.name||!a.price||!a.phone){alert('Naam, Qeemat aur Number lazmi hai');return;}
 ads.unshift(a);show();alert('Ad lag gaya hai');
 }
